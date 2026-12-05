@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFC Review Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="viewport">
+    <!-- VIEW 0: ALL SHOPS DIRECTORY (Shown when no ?shop= is in URL) -->
+    <section id="directoryView" class="panel hidden" aria-label="Available Shops">
+      <h1 class="biz-name">Available Shops</h1>
+      <p class="section-sub">Select a shop to preview or copy its NFC/QR link</p>
+      <div id="shopList" class="shop-list"></div>
+      <p id="dirFeedback" class="copy-feedback success hidden" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- VIEW 1: WHITE MENU PAGE -->
+    <section id="menuView" class="panel hidden" aria-label="Business Menu">
+      <div class="logo-wrap">
+        <img id="bizLogo" src="" alt="Business Logo" class="biz-logo" />
+      </div>
+      <h1 id="bizName" class="biz-name"></h1>
+
+      <nav id="menuButtons" class="button-stack" aria-label="Quick Actions"></nav>
+    </section>
+
+    <!-- VIEW 2: ITEMS / MENU VIEW -->
+    <section id="itemsView" class="panel hidden" aria-label="Available Products">
+      <header class="review-header">
+        <button type="button" id="backFromItemsBtn" class="back-btn">← Back</button>
+        <span id="itemsBizName" class="review-biz-name"></span>
+      </header>
+      <h2 class="section-title">Available Products</h2>
+      <ul id="itemsList" class="items-list"></ul>
+    </section>
+
+    <!-- VIEW 3: GOOGLE REVIEW FLOW -->
+    <section id="reviewView" class="panel hidden" aria-label="Google Review">
+      <header class="review-header">
+        <button type="button" id="backToMenuBtn" class="back-btn" aria-label="Back">← Back</button>
+        <span id="reviewBizName" class="review-biz-name"></span>
+      </header>
+
+      <h2 class="section-title">How was your experience?</h2>
+      <p class="section-sub">Tap a star rating to get started</p>
+
+      <!-- 5 Tappable Stars (starts unselected) -->
+      <div class="stars" id="starContainer" role="radiogroup" aria-label="Star Rating">
+        <button type="button" class="star" data-val="1" aria-label="1 star">★</button>
+        <button type="button" class="star" data-val="2" aria-label="2 stars">★</button>
+        <button type="button" class="star" data-val="3" aria-label="3 stars">★</button>
+        <button type="button" class="star" data-val="4" aria-label="4 stars">★</button>
+        <button type="button" class="star" data-val="5" aria-label="5 stars">★</button>
+      </div>
+
+      <!-- Optional Details Input -->
+      <div class="optional-wrap">
+        <input
+          type="text"
+          id="optionalDetail"
+          class="optional-input"
+          placeholder="Optional: mention a product, service, or staff..."
+          maxlength="80"
+        />
+      </div>
+
+      <!-- Suggestions Carousel (directly editable & copyable) -->
+      <div id="suggestionArea" class="suggestion-area hidden">
+        <div class="suggestion-header">
+          <span id="suggestionCounter" class="suggestion-counter">Suggestion 1 of 6</span>
+          <div class="nav-arrows">
+            <button type="button" id="prevSuggestionBtn" class="arrow-btn" aria-label="Previous suggestion">‹ Prev</button>
+            <button type="button" id="nextSuggestionBtn" class="arrow-btn" aria-label="Next suggestion">Next ›</button>
+          </div>
+        </div>
+        <label for="suggestionInput" class="sr-only">Review text</label>
+        <textarea id="suggestionInput" class="suggestion-input" rows="3"></textarea>
+      </div>
+
+      <p id="copyFeedback" class="copy-feedback hidden" role="status" aria-live="polite"></p>
+
+      <!-- Two Google Actions -->
+      <div class="action-stack">
+        <button type="button" id="copyAndOpenBtn" class="btn-primary">Copy &amp; Open Google</button>
+        <button type="button" id="straightToGoogleBtn" class="btn-outline">Go straight to Google</button>
+      </div>
+
+      <div id="reviewConfirmation" class="action-stack hidden">
+        <p class="section-sub">After posting on Google, return here and confirm.</p>
+        <button type="button" id="confirmReviewBtn" class="btn-primary">I posted my review</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: THANK-YOU VIDEO -->
+    <section id="thankYouVideoView" class="panel hidden" aria-label="Thank you">
+      <video id="thankYouVideo" class="thank-you-video" aria-label="Thank-you video" controls playsinline preload="none"></video>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="reviews.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
